@@ -49,6 +49,19 @@ manim -pqh image_processing_video.py Act4ConvolutionEdge
 manim -pqh image_processing_video.py Act5Conclusion
 ```
 
+## Menambahkan Narasi (Open-Source Piper TTS) & Musik Latar
+
+Video di [`output/image_processing_1080p60.mp4`](output/image_processing_1080p60.mp4) sudah dilengkapi narasi Bahasa Indonesia menggunakan **Piper TTS** (`id_ID-news_tts-medium`, 100% open-source & lokal) serta musik latar ambient stereo prosedural (NumPy + SciPy) dengan *automatic sidechain ducking*.
+
+Untuk meregenerasi audio:
+```bash
+# Unduh model suara Bahasa Indonesia (open-source)
+python3 -m piper.download_voices --download-dir ./piper_models id_ID-news_tts-medium
+
+# Sintesis narasi + musik ambient & gabungkan ke MP4
+python3 add_audio.py
+```
+
 ## Naskah Narasi (*Voice-Over Script*)
 
 - **Babak 1 (`0:00 – 0:15`):** "Saat kita melihat gambar ini, otak kita langsung mengenali sebuah apel merah. Namun komputer tidak melihat warna maupun bentuk seperti manusia. Bagi komputer, sebuah gambar hanyalah kumpulan angka yang tersusun rapi di dalam matriks."
